@@ -99,7 +99,8 @@ def main():
                     
                     if contours:
                         (cx, cy), radius = cv2.minEnclosingCircle(contours[0])
-
+                        cv2.circle(eye_color, (int(cx), int(cy)), int(radius), (255, 0, 0), 2)
+                        
                         # NORMALIZE PUPIL POSITION
                         normal_x = cx / ew
                         normal_y = cy / eh
@@ -119,7 +120,7 @@ def main():
                         prev_pupil_loc = (normal_x, normal_y)
                         prev_pupil_time = right_now
                             
-                        
+            cv2.imshow('Pupil Detection', frame)     
                                         
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
