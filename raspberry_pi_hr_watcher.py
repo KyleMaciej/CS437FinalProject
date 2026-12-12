@@ -34,6 +34,7 @@ def receive_hr():
                 }
             ) + "\n"
         )
+        f.flush()
     return jsonify({"status": "ok", "bpm": bpm}), 200
 
 if __name__ == "__main__":

@@ -8,5 +8,6 @@ DATA_FOLDER = "data"
 # DATE AND TIME FORMATS:
 DATE_FORMAT = "%m/%d/%Y"
 TIME_FORMAT = "%H:%M:%S"
-
+# CONSTANTS FOR EYE TRACKING
 CASCADE_DIR = "/usr/share/opencv4/haarcascades"
+MIN_TIME_BETWEEN_RECORD = 1

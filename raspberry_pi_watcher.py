@@ -61,6 +61,7 @@ class PyDiffHandler(PatternMatchingEventHandler):
                             }
                         ) + "\n"
                     )
+                    f.flush()
             self.file_cache[event.src_path] = new_lines
 
 
@@ -75,3 +76,4 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         observer.stop()
     observer.join()
+    
