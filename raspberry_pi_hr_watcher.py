@@ -1,12 +1,14 @@
 from datetime import datetime
 import json
-from flask import Flask, request
+from flask import Flask, request, jsonify
 from constants import (
     HEART_TRACKER_LOG,
     DATA_FOLDER,
     DATE_FORMAT,
     TIME_FORMAT
 )
+
+# TO RUN ON PI: python3 raspberry_pi_hr_watcher.py
 
 app = Flask(__name__)
 
@@ -28,6 +30,7 @@ def receive_hr():
                 }
             ) + "\n"
         )
+    return jsonify({"status": "ok", "bpm": bpm}), 200
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
