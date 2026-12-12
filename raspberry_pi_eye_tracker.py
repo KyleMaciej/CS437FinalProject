@@ -1,4 +1,5 @@
 import cv2
+from pathlib import Path
 
 from constants import (
     CASCADE_DIR
@@ -8,13 +9,16 @@ from constants import (
 
 # KILL THE SCRIPT:
     #pgrep -a -u $USER python
-cap = cv2.VideoCapture(0, cv2.CAP_V4L2)
-
 face_cascade = cv2.CascadeClassifier(f'{CASCADE_DIR}/haarcascade_frontalface_default.xml')
 eye_cascade = cv2.CascadeClassifier(f'{CASCADE_DIR}/haarcascade_eye.xml')
 
 def main():
     while True:
+        
+        cap = cv2.VideoCapture(0, cv2.CAP_V4L2)
+        
+        if not cap.isOpened():
+            raise RuntimeError("Failed to open USB camera at index 0")
         ret, frame = cap.read()
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         
