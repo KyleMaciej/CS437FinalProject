@@ -6,7 +6,7 @@ from constants import (
 )
 
 # TUTORIAL USED: https://medium.com/@amit25173/opencv-eye-tracking-aeb4f1b46aa3
-# python3 -c "from pathlib import Path; import cv2; from constants import CASCADE_DIR; p = Path(CASCADE_DIR); print('CASCADE_DIR:', p, 'exists:', p.exists()); print('face:', (p/'haarcascade_frontalface_default.xml').exists(), 'eye:', (p/'haarcascade_eye.xml').exists()); print('cv2 built-in:', cv2.data.haarcascades)"
+# python3 -c "import cv2; from pathlib import Path; from constants import CASCADE_DIR; d = Path(CASCADE_DIR); f = cv2.CascadeClassifier(str(d/'haarcascade_frontalface_default.xml')); e = cv2.CascadeClassifier(str(d/'haarcascade_eye.xml')); print('Loaded:', not f.empty(), not e.empty())"
 # KILL THE SCRIPT:
     #pgrep -a -u $USER python
 face_cascade = cv2.CascadeClassifier(f'{CASCADE_DIR}/haarcascade_frontalface_default.xml')

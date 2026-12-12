@@ -1,5 +1,3 @@
-from pathlib import Path
-
 PATH_TO_REPO ="/mnt/pc_files"
 # JSON FILES:
 FILE_DIFF_LOG = 'file_diff.jsonl'
@@ -11,4 +9,4 @@ DATA_FOLDER = "data"
 DATE_FORMAT = "%m/%d/%Y"
 TIME_FORMAT = "%H:%M:%S"
 
-CASCADE_DIR = Path('/usr/share/opencv4/haarcascades')
+CASCADE_DIR = "/usr/share/opencv4/haarcascades"
