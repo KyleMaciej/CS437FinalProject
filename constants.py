@@ -8,3 +8,5 @@ DATA_FOLDER = "data"
 # DATE AND TIME FORMATS:
 DATE_FORMAT = "%m/%d/%Y"
 TIME_FORMAT = "%H:%M:%S"
+
+CASCADE_DIR = Path('/usr/share/opencv4/haarcascades')

@@ -1,9 +1,17 @@
 import cv2
 
+from constants import (
+    CASCADE_DIR
+)
+
 # TUTORIAL USED: https://medium.com/@amit25173/opencv-eye-tracking-aeb4f1b46aa3
+
+# KILL THE SCRIPT:
+    #pgrep -a -u $USER python
 cap = cv2.VideoCapture(0, cv2.CAP_V4L2)
-face_cascade = cv2.CascadeClassifier('haarcascade_frontalface_default.xml')
-eye_cascade = cv2.CascadeClassifier('haarcascade_eye.xml')
+
+face_cascade = cv2.CascadeClassifier(f'{CASCADE_DIR}/haarcascade_frontalface_default.xml')
+eye_cascade = cv2.CascadeClassifier(f'{CASCADE_DIR}/haarcascade_eye.xml')
 
 def main():
     while True:
