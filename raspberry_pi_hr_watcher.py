@@ -10,6 +10,10 @@ from constants import (
 
 # TO RUN ON PI: python3 raspberry_pi_hr_watcher.py
 
+# KILLING THE SCRIPT IF PORT IS STILL IN USE:
+    # pgrep -af raspberry_pi_hr_watcher.py
+    # kill -9 PORT_ID
+
 app = Flask(__name__)
 
 @app.route("/hr", methods=["POST"])

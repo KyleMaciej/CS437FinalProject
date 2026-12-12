@@ -1,4 +1,4 @@
-PATH_TO_REPO = "E:\Downloads\CS437FinalProject"
+PATH_TO_REPO ="/mnt/pc_files"
 # JSON FILES:
 FILE_DIFF_LOG = 'file_diff.jsonl'
 EYE_TRACKER_LOG = 'eye_tracker.jsonl'
