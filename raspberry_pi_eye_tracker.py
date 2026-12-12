@@ -44,6 +44,7 @@ def pupil_calcs(
     distance = (x_diff**2 + y_diff**2) ** 0.5
     speed = distance / time_difference
     
+    print(distance, speed)
     if (
         distance > 0.01 # IGNORE SMALL AMOUNTS OF NOISE
         and speed > SPEED_THRES
