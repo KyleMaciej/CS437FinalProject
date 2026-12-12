@@ -86,6 +86,7 @@ def main():
                 eyes = eye_cascade.detectMultiScale(roi_gray)
                 for (ex, ey, ew, eh) in eyes:
                     eye_gray = roi_gray[ey:ey+eh, ex:ex+ew]
+                    eye_color = roi_color[ey:ey+eh, ex:ex+ew]
                     if eye_gray.size == 0 or ew == 0 or eh == 0:
                         continue
                     blurred = cv2.GaussianBlur(eye_gray, (5, 5), 0)
