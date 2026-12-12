@@ -18,7 +18,7 @@ eye_cascade = cv2.CascadeClassifier(
 def main():
     while True:
         
-        cap = cv2.VideoCapture(0, cv2.CAP_V4L2)
+        cap = cv2.VideoCapture(0)
         
         if not cap.isOpened():
             raise RuntimeError("Failed to open USB camera at index 0")
