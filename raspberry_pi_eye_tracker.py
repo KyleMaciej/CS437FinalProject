@@ -35,7 +35,7 @@ def pupil_calcs(
     prev_pupil_time,
 ):
     time_difference = (right_now - prev_pupil_time).total_seconds()
-    if time_difference < MIN_TIME_BETWEEN_RECORD or time_difference <= 0:
+    if time_difference <= 0:
         return
     
     x_diff = normal_x - prev_pupil_loc[0]
