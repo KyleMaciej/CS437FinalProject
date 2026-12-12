@@ -5,7 +5,13 @@ import difflib
 from datetime import datetime
 from watchdog.observers.polling import PollingObserver
 from watchdog.events import PatternMatchingEventHandler
-from constants import PATH_TO_REPO, FILE_DIFF_LOG
+from constants import (
+    PATH_TO_REPO,
+    FILE_DIFF_LOG,
+    DATA_FOLDER,
+    DATE_FORMAT,
+    TIME_FORMAT
+)
 
 
 class PyDiffHandler(PatternMatchingEventHandler):
@@ -43,9 +49,9 @@ class PyDiffHandler(PatternMatchingEventHandler):
             if diff:
                 diff_text = "".join(diff).strip()
                 right_now = datetime.now()
-                current_time = right_now.strftime("%H:%M:%S")
-                current_date = right_now.strftime("%m/%d/%Y")
-                with open(FILE_DIFF_LOG, "a", encoding='utf-8') as f:
+                current_time = right_now.strftime(TIME_FORMAT)
+                current_date = right_now.strftime(DATE_FORMAT)
+                with open(f"{DATA_FOLDER}/{FILE_DIFF_LOG}", "a", encoding='utf-8') as f:
                     f.write(
                         json.dumps(
                             {
