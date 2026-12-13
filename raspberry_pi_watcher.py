@@ -37,6 +37,8 @@ class PyDiffHandler(PatternMatchingEventHandler):
     def on_modified(self, event):
         new_lines = self._read_lines(event.src_path)
         old_lines = self.file_cache.get(event.src_path, [])
+        
+        file_name = event.src_path.split("/")[-1]
 
         if new_lines != old_lines:
             diff = list(difflib.unified_diff(
@@ -57,6 +59,7 @@ class PyDiffHandler(PatternMatchingEventHandler):
                             {
                                 "date": current_date,
                                 "time": current_time,
+                                "file": file_name,
                                 "message": diff_text
                             }
                         ) + "\n"
