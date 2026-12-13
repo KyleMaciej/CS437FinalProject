@@ -13,3 +13,7 @@ CASCADE_DIR = "/usr/share/opencv4/haarcascades"
 MIN_TIME_BETWEEN_RECORD = 1
 SPEED_THRES = 2.5
 DISTANCE_THRES = 0.1
+# KEYS FROM DIFFERENT SOURCES:
+DATE_KEY = "date"
+TIME_KEY = "time"
+DATA_KEYS = ["message", "bpm", "erratic_eye_movement"]

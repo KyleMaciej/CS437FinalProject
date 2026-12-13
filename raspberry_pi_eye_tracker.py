@@ -46,7 +46,7 @@ def pupil_calcs(
     
     print(distance, speed)
     if (
-        distance > 0.01 # IGNORE SMALL AMOUNTS OF NOISE
+        distance > DISTANCE_THRES # IGNORE SMALL AMOUNTS OF NOISE
         and speed > SPEED_THRES
     ):
         log.write(
