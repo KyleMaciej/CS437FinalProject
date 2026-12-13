@@ -39,6 +39,7 @@ class PyDiffHandler(PatternMatchingEventHandler):
         old_lines = self.file_cache.get(event.src_path, [])
         
         file_name = event.src_path.split("/")[-1]
+        
 
         if new_lines != old_lines:
             diff = list(difflib.unified_diff(
@@ -49,6 +50,13 @@ class PyDiffHandler(PatternMatchingEventHandler):
                 n=1
             ))
             if diff:
+                lines_added = sum(
+                    1 for line in diff if line.startswith("+") and not line.startswith("+++")
+                )
+                lines_removed = sum(
+                    1 for line in diff if line.startswith("-") and not line.startswith("---")
+                )
+                lines_changed = lines_added + lines_removed
                 diff_text = "".join(diff).strip()
                 right_now = datetime.now()
                 current_time = right_now.strftime(TIME_FORMAT)
@@ -60,6 +68,7 @@ class PyDiffHandler(PatternMatchingEventHandler):
                                 "date": current_date,
                                 "time": current_time,
                                 "file": file_name,
+                                "lines_changed": lines_changed,
                                 "message": diff_text
                             }
                         ) + "\n"

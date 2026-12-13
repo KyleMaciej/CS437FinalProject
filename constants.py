@@ -22,3 +22,4 @@ DATA_KEYS = ["message", "bpm", "erratic_eye_movement"]
 MINUTE_WINDOW = 2  # 2 minute window of comparing records
 HEART_RATE_WINDOW = 10 # rolling window to measure heart baseline
 HR_SPIKE_DIFF = 15 # BPM difference for stress
+
