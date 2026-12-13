@@ -87,7 +87,7 @@ def main():
                 eyes = eye_cascade.detectMultiScale(roi_gray)
                 for (ex, ey, ew, eh) in eyes:
                     eye_gray = roi_gray[ey:ey+eh, ex:ex+ew]
-                    eye_color = roi_color[ey:ey+eh, ex:ex+ew]
+                    #eye_color = roi_color[ey:ey+eh, ex:ex+ew]
                     if eye_gray.size == 0 or ew == 0 or eh == 0:
                         continue
                     blurred = cv2.GaussianBlur(eye_gray, (5, 5), 0)
@@ -101,7 +101,7 @@ def main():
                     
                     if contours:
                         (cx, cy), radius = cv2.minEnclosingCircle(contours[0])
-                        cv2.circle(eye_color, (int(cx), int(cy)), int(radius), (255, 0, 0), 2)
+                        #cv2.circle(eye_color, (int(cx), int(cy)), int(radius), (255, 0, 0), 2)
                         
                         # NORMALIZE PUPIL POSITION
                         normal_x = cx / ew
@@ -122,7 +122,7 @@ def main():
                         prev_pupil_loc = (normal_x, normal_y)
                         prev_pupil_time = right_now
                             
-            cv2.imshow('Pupil Detection', frame)     
+            #cv2.imshow('Pupil Detection', frame)     
                                         
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
