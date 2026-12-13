@@ -116,6 +116,8 @@ def get_events(file):
             file.write(
                 json.dumps(
                     {
+                        "file": file_diff['file'],
+                        "lines_changed": file_diff['lines_changed'],
                         "date": current_date,
                         "time": current_time,
                         "reasons": reasons,
