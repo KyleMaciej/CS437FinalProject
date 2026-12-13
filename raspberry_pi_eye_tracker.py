@@ -7,10 +7,10 @@ from constants import (
     CASCADE_DIR,
     DATA_FOLDER,
     EYE_TRACKER_LOG,
-    MIN_TIME_BETWEEN_RECORD,
     SPEED_THRES,
     TIME_FORMAT,
-    DATE_FORMAT
+    DATE_FORMAT,
+    DISTANCE_THRES
 )
 
 # TUTORIAL USED: https://medium.com/@amit25173/opencv-eye-tracking-aeb4f1b46aa3
